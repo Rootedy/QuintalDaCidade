@@ -302,6 +302,12 @@ button,
   grid-column: 1 / -1;
 }
 
+.quick-pix-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 @media (max-width: 640px) {
   .grid-form {
     grid-template-columns: 1fr;

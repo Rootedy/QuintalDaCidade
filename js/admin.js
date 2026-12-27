@@ -41,6 +41,12 @@ const els = {
   seedBanner: document.getElementById('seed-banner'),
   seedBtn: document.getElementById('seed-btn'),
 
+  quickPixAmount: document.getElementById('quick-pix-amount'),
+  quickPixDesc: document.getElementById('quick-pix-desc'),
+  quickPixUrl: document.getElementById('quick-pix-url'),
+  copyQuickPixBtn: document.getElementById('copy-quick-pix-btn'),
+  openQuickPixBtn: document.getElementById('open-quick-pix-btn'),
+
   adminCategoryFilter: document.getElementById('admin-category-filter'),
   adminSearch: document.getElementById('admin-search'),
   adminProductsList: document.getElementById('admin-products-list'),
@@ -131,6 +137,24 @@ async function loadAllData() {
   renderCategories();
   renderProducts();
   renderSettings();
+  updateQuickPixLink();
+}
+
+function updateQuickPixLink() {
+  const url = new URL('pix.html', window.location.href);
+  const amount = Number(els.quickPixAmount.value || 0);
+  const desc = els.quickPixDesc.value.trim();
+
+  if (amount > 0) {
+    url.searchParams.set('valor', amount.toFixed(2));
+  }
+  if (desc) {
+    url.searchParams.set('desc', desc);
+  }
+
+  const finalUrl = url.toString();
+  els.quickPixUrl.value = finalUrl;
+  els.openQuickPixBtn.href = finalUrl;
 }
 
 function renderCategories() {
@@ -343,6 +367,19 @@ function bindEvents() {
   });
 
   els.seedBtn.addEventListener('click', seedInitialData);
+
+  els.quickPixAmount.addEventListener('input', updateQuickPixLink);
+  els.quickPixDesc.addEventListener('input', updateQuickPixLink);
+  els.copyQuickPixBtn.addEventListener('click', async () => {
+    updateQuickPixLink();
+    const link = els.quickPixUrl.value;
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast('Link do Pix copiado!');
+    } catch {
+      prompt('Copie o link do Pix:', link);
+    }
+  });
 
   els.adminCategoryFilter.addEventListener('change', renderProducts);
   els.adminSearch.addEventListener('input', renderProducts);
