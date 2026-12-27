@@ -1,0 +1,19 @@
+# Histórico local do editor
+.history/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependências e variáveis locais (caso use no futuro)
+node_modules/
+.env
+.env.*
+*.log

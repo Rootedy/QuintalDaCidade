@@ -1,0 +1,257 @@
+:root {
+  --yellow: #f9c80e;
+  --amber: #f59e0b;
+  --ink: #141414;
+  --muted: #525252;
+  --border: #e5e7eb;
+  --teal: #0f766e;
+  --teal-hover: #115e59;
+  --wa: #16a34a;
+  --wa-hover: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: linear-gradient(160deg, var(--yellow) 0%, #fffbeb 48%, #ffffff 100%);
+  min-height: 100vh;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.pix-wrapper {
+  width: 100%;
+  max-width: 460px;
+}
+
+.pix-card {
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 16px 36px rgba(20, 20, 20, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pix-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pix-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.pix-badge {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.pix-header h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.1;
+}
+
+.pix-notice {
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #78350f;
+}
+
+.pix-missing {
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  color: #991b1b;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.pix-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.amount-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.amount-box label {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.amount-box input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.qr-box {
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#pix-qr-canvas {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px;
+}
+
+.qr-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 600;
+}
+
+.pix-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  padding: 12px 14px;
+}
+
+.btn-pix-primary {
+  border: none;
+  background: var(--teal);
+  color: #fff;
+}
+
+.btn-pix-primary:hover {
+  background: var(--teal-hover);
+}
+
+.btn-pix-secondary {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.copy-feedback {
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #15803d;
+  min-height: 1.2em;
+}
+
+.pix-code-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pix-code-preview label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.pix-code-preview textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: #f9fafb;
+  resize: none;
+}
+
+.pix-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-whatsapp,
+.btn-menu-link {
+  text-align: center;
+  text-decoration: none;
+  font-weight: 800;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+}
+
+.btn-whatsapp {
+  background: var(--wa);
+  color: #fff;
+}
+
+.btn-whatsapp:hover {
+  background: var(--wa-hover);
+}
+
+.btn-menu-link {
+  background: #f4f4f5;
+  color: var(--ink);
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Quintal da Cidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div id="config-warning" class="banner-warning is-hidden">
+    <strong>Atenção:</strong> Cole o <code>firebaseConfig</code> do seu projeto no arquivo <code>js/firebase-client.js</code> para ativar o login e salvar alterações.
+  </div>
+
+  <!-- Tela de Login -->
+  <main id="login-view" class="auth-container">
+    <div class="auth-card">
+      <img src="assets/logo-quintal.jpg" alt="Quintal da Cidade" class="auth-logo" />
+      <h1>Área Administrativa</h1>
+      <p class="muted">Entre com seu e-mail e senha para atualizar o cardápio.</p>
+
+      <form id="login-form" class="stack-form">
+        <label>
+          E-mail
+          <input type="email" id="login-email" required placeholder="admin@exemplo.com" autocomplete="email" />
+        </label>
+        <label>
+          Senha
+          <input type="password" id="login-password" required placeholder="Sua senha" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn-primary">Entrar</button>
+        <p id="login-error" class="error-msg"></p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Painel Principal -->
+  <div id="dashboard-view" class="is-hidden">
+    <header class="admin-header">
+      <div class="container header-row">
+        <div>
+          <strong>Quintal da Cidade</strong>
+          <small>Painel de Atualização do Cardápio</small>
+        </div>
+        <div class="header-actions">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-secondary">Ver Cardápio</a>
+          <button type="button" id="logout-btn" class="btn-danger-outline">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Feedback global -->
+      <div id="toast" class="toast is-hidden" role="status"></div>
+
+      <!-- Importação inicial (aparece apenas quando o banco estiver vazio) -->
+      <section id="seed-banner" class="panel-card is-hidden">
+        <div class="panel-header">
+          <div>
+            <h2>Primeiro Acesso Detectado</h2>
+            <p class="muted">Seu banco Firestore ainda está vazio. Clique ao lado para cadastrar automaticamente os 18 sabores do Pão do Vô e as configurações iniciais.</p>
+          </div>
+          <button type="button" id="seed-btn" class="btn-primary">Importar Cardápio Inicial (18 Pães)</button>
+        </div>
+      </section>
+
+      <!-- Produtos -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>Produtos e Sabores</h2>
+            <p class="muted">Toque em "Disponível" ou "Esgotado" para mudar na hora, ou edite preço e descrição.</p>
+          </div>
+          <button type="button" id="new-product-btn" class="btn-primary">+ Novo Sabor</button>
+        </div>
+
+        <div class="toolbar">
+          <select id="admin-category-filter" aria-label="Filtrar por categoria"></select>
+          <input type="search" id="admin-search" placeholder="Filtrar por código ou nome..." />
+        </div>
+
+        <div id="admin-products-list" class="products-list"></div>
+      </section>
+
+      <!-- Categorias -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>Categorias</h2>
+            <p class="muted">Ex: Pão do Vô, Pizzas, Bebidas.</p>
+          </div>
+        </div>
+
+        <form id="category-form" class="inline-form">
+          <input type="text" id="cat-name" placeholder="Nome da categoria (ex: Pizzas)" required />
+          <input type="text" id="cat-subtitle" placeholder="Subtítulo / descrição curta" />
+          <button type="submit" class="btn-primary">Adicionar Categoria</button>
+        </form>
+
+        <div id="admin-categories-list" class="categories-list"></div>
+      </section>
+
+      <!-- Configurações da Loja -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>Configurações e Adicionais</h2>
+            <p class="muted">Atualize telefone do WhatsApp e valores dos adicionais.</p>
+          </div>
+        </div>
+
+        <form id="settings-form" class="grid-form">
+          <label>
+            Nome da Empresa
+            <input type="text" id="set-store-name" required />
+          </label>
+          <label>
+            Subtítulo
+            <input type="text" id="set-store-subtitle" />
+          </label>
+          <label>
+            Nome do Responsável
+            <input type="text" id="set-contact-name" required />
+          </label>
+          <label>
+            WhatsApp (com DDI 55 + DDD)
+            <input type="text" id="set-whatsapp" required placeholder="5500900000000" />
+          </label>
+          <label>
+            Acréscimo Cream Cheese (R$)
+            <input type="number" step="0.01" min="0" id="set-cream-cheese" required />
+          </label>
+          <label>
+            Opção Sem Lactose (%)
+            <input type="number" step="0.01" min="0" id="set-lactose-percent" required />
+          </label>
+          <label class="full-col">
+            Chave Pix (opcional — ativa o botão Pix Copia e Cola)
+            <input type="text" id="set-pix-key" placeholder="Ex: +5585988050393, CPF, e-mail ou chave aleatória" />
+          </label>
+          <label>
+            Nome do Titular no Pix
+            <input type="text" id="set-pix-name" maxlength="25" placeholder="QUINTAL DA CIDADE" />
+          </label>
+          <label>
+            Cidade do Titular (sem acento)
+            <input type="text" id="set-pix-city" maxlength="15" placeholder="FORTALEZA" />
+          </label>
+          <div class="full-col">
+            <button type="submit" class="btn-primary">Salvar Configurações</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Criar / Editar Produto -->
+  <div id="product-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Novo Produto</h3>
+        <button type="button" id="close-product-modal" class="btn-icon">✕</button>
+      </div>
+
+      <form id="product-form" class="stack-form">
+        <input type="hidden" id="prod-id" />
+        <label>
+          Categoria
+          <select id="prod-category" required></select>
+        </label>
+        <div class="two-cols">
+          <label>
+            Código
+            <input type="text" id="prod-code" placeholder="019" />
+          </label>
+          <label>
+            Tipo
+            <select id="prod-tag">
+              <option value="Salgado">Salgado</option>
+              <option value="Doce">Doce</option>
+              <option value="Tradicional">Tradicional</option>
+              <option value="">Outro</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Nome do Sabor / Produto
+          <input type="text" id="prod-name" required placeholder="Ex: CARNE DE SOL" />
+        </label>
+        <label>
+          Ingredientes / Descrição
+          <input type="text" id="prod-desc" placeholder="Ex: Carne de sol + queijo + catupiry" />
+        </label>
+        <div class="two-cols">
+          <label>
+            Preço (R$)
+            <input type="number" step="0.01" min="0" id="prod-price" required placeholder="40.00" />
+          </label>
+          <label>
+            Ordem na lista
+            <input type="number" id="prod-order" value="0" />
+          </label>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="prod-available" checked />
+          <span>Disponível para encomenda</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-product-modal" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Produto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

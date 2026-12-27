@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f9c80e" />
+
+  <title>Pagar com Pix — Quintal da Cidade (Pão do Vô)</title>
+  <meta name="description" content="Abra o QR Code Pix ou copie o código Copia e Cola para pagar sua encomenda no Quintal da Cidade — Pão do Vô." />
+
+  <!-- Open Graph / Preview no WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Quintal da Cidade" />
+  <meta property="og:title" content="💠 Pagar com Pix — Quintal da Cidade (Pão do Vô)" />
+  <meta property="og:description" content="Toque para abrir o QR Code Pix ou copiar o código Copia e Cola. Confirme o valor pelo WhatsApp antes de pagar." />
+  <meta property="og:url" content="https://rootedy.github.io/QuintalDaCidade/pix.html" />
+  <meta property="og:image" content="https://rootedy.github.io/QuintalDaCidade/assets/logo-quintal.jpg" />
+  <meta property="og:image:alt" content="Logo Quintal da Cidade — Pizza & Pão Recheado" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/pix.css" />
+</head>
+<body>
+  <main class="pix-wrapper">
+    <section class="pix-card">
+      <header class="pix-header">
+        <img src="assets/logo-quintal.jpg" alt="Logo Quintal da Cidade" class="pix-logo" />
+        <div>
+          <span class="pix-badge">Pagamento via Pix</span>
+          <h1 id="pix-store-name">Quintal da Cidade</h1>
+          <p id="pix-store-subtitle" class="muted">Pizza &amp; Pão Recheado • Pão do Vô</p>
+        </div>
+      </header>
+
+      <div class="pix-notice">
+        ⚠️ Os valores podem sofrer alteração sem aviso prévio. Confirme o preço pelo WhatsApp antes de realizar o pagamento.
+      </div>
+
+      <div id="pix-missing" class="pix-missing is-hidden">
+        Chave Pix ainda não configurada. Acesse o painel administrativo para cadastrar a chave Pix.
+      </div>
+
+      <div id="pix-content" class="pix-content">
+        <div class="amount-box">
+          <label for="pix-amount-input">Valor do pagamento (R$) — opcional</label>
+          <input
+            type="number"
+            id="pix-amount-input"
+            step="0.01"
+            min="0"
+            placeholder="Deixe vazio para digitar no banco"
+          />
+          <small id="pix-order-desc" class="muted"></small>
+        </div>
+
+        <div class="qr-box">
+          <canvas id="pix-qr-canvas" aria-label="QR Code Pix"></canvas>
+          <p class="qr-hint">Aponte a câmera do app do seu banco para o QR Code</p>
+        </div>
+
+        <div class="pix-actions">
+          <button type="button" id="copy-code-btn" class="btn-pix-primary">
+            Copiar Pix Copia e Cola
+          </button>
+          <button type="button" id="copy-key-btn" class="btn-pix-secondary">
+            Copiar Chave Pix (<span id="pix-key-preview">...</span>)
+          </button>
+        </div>
+
+        <p id="copy-feedback" class="copy-feedback" role="status"></p>
+
+        <div class="pix-code-preview">
+          <label for="pix-code-text">Código Copia e Cola</label>
+          <textarea id="pix-code-text" rows="3" readonly></textarea>
+        </div>
+      </div>
+
+      <footer class="pix-footer">
+        <a href="index.html" class="btn-menu-link">
+          Ver Cardápio Completo
+        </a>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/pix-page.js"></script>
+</body>
+</html>

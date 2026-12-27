@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quintal da Cidade — Pão do Vô | Cardápio Digital</title>
+  <meta name="description" content="Cardápio digital Quintal da Cidade — Pão do Vô: Pães caseiros recheados (500g massa + 300g recheio). Encomende pelo WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="brand-row">
+        <img
+          src="assets/logo-quintal.jpg"
+          alt="Logo Quintal da Cidade — Pizza & Pão Recheado"
+          class="brand-logo"
+        />
+        <div class="brand-info">
+          <span class="brand-badge">Pão do Vô • Pão Caseiro</span>
+          <h1 id="store-name">Quintal da Cidade</h1>
+          <p id="store-subtitle" class="brand-subtitle">Pizza &amp; Pão Recheado</p>
+        </div>
+      </div>
+
+      <div class="specs-bar">
+        <div class="spec-pill">🥖 500g Massa</div>
+        <div class="spec-pill">🧀 300g Recheio</div>
+        <div class="spec-pill">📏 28x11x06 cm</div>
+        <a id="header-whatsapp-link" class="spec-pill spec-pill--cta is-hidden" href="#" target="_blank" rel="noopener noreferrer">
+          📲 Encomendas: <span id="contact-display"></span>
+        </a>
+      </div>
+
+      <p class="price-notice">
+        ⚠️ Os valores podem sofrer alteração sem aviso prévio. É necessário confirmar o preço pelo WhatsApp.
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Abas de categorias (aparecem automaticamente se houver mais de 1 categoria ativa) -->
+    <nav id="category-tabs" class="category-tabs" aria-label="Categorias do cardápio"></nav>
+
+    <!-- Cabeçalho da categoria ativa -->
+    <section class="category-banner" aria-live="polite">
+      <div>
+        <h2 id="active-category-name">Pão do Vô — Pão Recheado</h2>
+        <p id="active-category-subtitle">Pão Caseiro • 500g Massa • 300g Recheio • 28x11x06</p>
+      </div>
+    </section>
+
+    <!-- Busca e filtros rápidos -->
+    <section class="controls-bar">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar sabor ou ingrediente (ex: queijo, frango, doce)..."
+          aria-label="Buscar sabor"
+        />
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filtrar por tipo">
+        <button type="button" class="filter-btn is-active" data-tag="all">Todos</button>
+        <button type="button" class="filter-btn" data-tag="Salgado">Salgados</button>
+        <button type="button" class="filter-btn" data-tag="Doce">Doces</button>
+        <button type="button" class="filter-btn" data-tag="Tradicional">Tradicionais</button>
+      </div>
+    </section>
+
+    <!-- Lista de produtos -->
+    <section id="menu-list" class="menu-grid" aria-live="polite">
+      <div class="loading-state">Carregando cardápio...</div>
+    </section>
+
+    <!-- Adicionais e observações -->
+    <section class="addons-card">
+      <h3>Adicionais &amp; Opções Especiais</h3>
+      <div class="addons-grid">
+        <div class="addon-item">
+          <div>
+            <strong>Acréscimo de Cream Cheese</strong>
+            <p>Adicional por pão selecionado</p>
+          </div>
+          <span id="addon-cream-cheese" class="addon-price">+ R$ 12,00</span>
+        </div>
+        <div class="addon-item">
+          <div>
+            <strong>Opção sem Lactose</strong>
+            <p>Acréscimo percentual sobre o valor do pão</p>
+          </div>
+          <span id="addon-lactose-free" class="addon-price">+ 35%</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra flutuante do pedido -->
+  <div id="cart-bar" class="cart-bar is-hidden">
+    <div class="container cart-bar-inner">
+      <div class="cart-summary">
+        <strong id="cart-count">0 itens</strong>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
+      <button type="button" id="open-cart-btn" class="btn-primary">
+        Ver Encomenda
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal / Gaveta de Encomenda -->
+  <div id="cart-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="cart-modal-title">Sua Encomenda</h3>
+        <button type="button" id="close-cart-btn" class="btn-icon" aria-label="Fechar">✕</button>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="cart-customer-note">
+        <label for="customer-name">Seu nome (para a encomenda)</label>
+        <input type="text" id="customer-name" placeholder="Ex: Maria" />
+
+        <label for="order-notes">Observações (opcional)</label>
+        <textarea id="order-notes" rows="2" placeholder="Ex: Retirar às 18h, cortar ao meio..."></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <div class="total-row">
+          <span>Total estimado:</span>
+          <strong id="modal-total">R$ 0,00</strong>
+        </div>
+
+        <div id="pix-box" class="pix-box is-hidden">
+          <div class="pix-box-head">
+            <strong>💠 Pagamento via Pix (Copia e Cola)</strong>
+            <small>Confirme o valor pelo WhatsApp antes de pagar.</small>
+          </div>
+          <div class="pix-actions">
+            <button type="button" id="copy-pix-code-btn" class="btn-pix">
+              Copiar Pix Copia e Cola
+            </button>
+            <button type="button" id="copy-pix-key-btn" class="btn-ghost btn-sm">
+              Copiar Chave Pix
+            </button>
+            <a id="open-pix-page-link" href="pix.html" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">
+              Abrir QR Code
+            </a>
+          </div>
+          <small id="pix-feedback" class="pix-feedback"></small>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="clear-cart-btn" class="btn-ghost">Limpar</button>
+          <a id="send-whatsapp-btn" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+            Enviar Pedido no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Quintal da Cidade</strong> — Pizza &amp; Pão Recheado • Pão do Vô</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/menu.js"></script>
+</body>
+</html>
